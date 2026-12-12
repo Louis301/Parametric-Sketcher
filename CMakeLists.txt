@@ -4,7 +4,7 @@ project(ParametricSketcher)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(CMAKE_AUTOMOC ON)    # ← КРИТИЧНО: MOC обрабатывает Q_OBJECT
+set(CMAKE_AUTOMOC ON) 
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
@@ -13,6 +13,8 @@ find_package(Qt5 COMPONENTS Core Widgets OpenGL REQUIRED)
 
 # Находим OpenGL
 find_package(OpenGL REQUIRED)
+
+find_package(assimp REQUIRED)
 
 # Подключаем libigl как подмодуль
 set(LIBIGL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/libigl)
@@ -24,6 +26,8 @@ add_executable(cad_test
     src/stl_model_view/stl_model.cpp
     src/mesh/mesh.cpp
     src/stl_model_view/mesh_worker.cpp
+
+    src/segmentation/segmentation.cpp
 )
 
 # Подключаем Qt и OpenGL
@@ -34,6 +38,8 @@ target_link_libraries(cad_test PRIVATE
     ${OPENGL_LIBRARIES}
     igl::core
     Eigen3::Eigen
+
+    assimp::assimp
 )
 
 # Определяем макросы
